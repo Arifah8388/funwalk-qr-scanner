@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>KBMC Pickup Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+<h2>Scan Participant QR</h2>
+<div id="reader"></div>
+
+<script>
+function onScanSuccess(decodedText, decodedResult) {
+    fetch("https://script.google.com/macros/s/AKfycbw2N0RQ2gwhjN7lN2I4z5mp6IPgSkYNqQRd6pm9pXMgB5GxZaMejNWZIkFm1gsAYG3ReQ/exec", { // replace with your Web App URL
+        method: "POST",
+        body: JSON.stringify({ token: decodedText }),
+        headers: { "Content-Type": "application/json" }
+    })
+    .then(res => res.json())
+    .then(res => alert(res.message))
+    .catch(err => alert("Error: " + err));
+}
+
+var html5QrcodeScanner = new Html5QrcodeScanner(
+    "reader", { fps: 10, qrbox: 250 });
+html5QrcodeScanner.render(onScanSuccess);
+</script>
+</body>
+</html>
